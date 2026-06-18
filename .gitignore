@@ -1,0 +1,26 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# sweep artifacts (Optuna study DB, logs)
+*.db
+*.sqlite
+*.sqlite3
+*.log
+sweep_*.log
+
+# editor/agent scratch
+.agents/
+.codex/
+
+# data: 보험 상담 전사(민감정보) — 공개 저장소 반출 금지, 경로만 manifest에 기록
+# manifest.tsv 자체는 경로/길이만 담으므로 커밋 허용
+*.wav
+
+# experiments: SRT 등 전사 결과(민감정보) 포함 → 전체 반출 금지
+experiments/
+sweep/results/
+.claude/scheduled_tasks.lock

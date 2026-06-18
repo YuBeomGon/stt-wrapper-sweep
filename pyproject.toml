@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stt-wrapper-sweep"
+version = "0.1.0"
+description = "Bayesian (Optuna TPE) hyperparameter sweep for the whisper-lm-fusion STT decode pipeline (fusion OFF)."
+requires-python = ">=3.10"
+dependencies = [
+    "optuna>=3.4",
+    "soundfile>=0.12",
+    "rapidfuzz>=3.0",     # default judge CER backend (design.md §6.1)
+    "jiwer>=3.0",          # legacy in-process CER backend (design.md §6.1)
+    "numpy>=1.24",
+    "whisper-lm-fusion[ct2]",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+sweep-build-manifest = "sweep.build_manifest:main"
+sweep-run = "sweep.run_sweep:main"
+
+[tool.setuptools]
+packages = ["sweep"]
+
+[tool.setuptools.package-data]
+sweep = ["data/*.tsv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
